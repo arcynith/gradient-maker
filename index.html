@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Git Commands Reference</title>
+    <meta name="description" content="Cheat sheet komando Git standar." />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://unpkg.com/lucide@latest" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/sql-wasm.js"></script>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        --bg: #f6f8fa;
+        --card: #ffffff;
+        --text: #24292f;
+        --dim: #57606a;
+        --line: #d0d7de;
+        --brand: #0969da;
+        --font: "Inter", sans-serif;
+        --mono: "Roboto Mono", monospace;
+      }
+      body {
+        font-family: var(--font);
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      header {
+        background: #24292f;
+        color: #ffffff;
+        padding: 48px 24px;
+        text-align: center;
+        border-bottom: 1px solid #1b1f24;
+      }
+      header h1 {
+        font-family: var(--mono);
+        font-size: 36px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+      }
+      header p {
+        font-size: 16px;
+        color: #8c959f;
+      }
+
+      main {
+        flex: 1;
+        width: 100%;
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 40px 24px 64px;
+      }
+
+      .cat-box {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        margin-bottom: 24px;
+        overflow: hidden;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+      }
+      .cat-head {
+        background: #f6f8fa;
+        border-bottom: 1px solid var(--line);
+        padding: 16px 20px;
+        font-family: var(--mono);
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--text);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .c-item {
+        padding: 20px;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .c-item:last-child {
+        border-bottom: none;
+      }
+      .c-desc {
+        font-size: 14px;
+        color: var(--text);
+        font-weight: 600;
+      }
+      .c-code-box {
+        background: #f6f8fa;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 16px;
+        transition: 0.2s;
+      }
+      .c-code-box:hover {
+        border-color: #8c959f;
+      }
+      .c-code {
+        font-family: var(--mono);
+        font-size: 13px;
+        color: #0550ae;
+      }
+      .c-copy {
+        background: transparent;
+        border: none;
+        color: var(--dim);
+        cursor: pointer;
+        padding: 8px;
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        transition: 0.2s;
+      }
+      .c-copy:hover {
+        background: #ebf5ff;
+        color: var(--brand);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>
+        <i data-lucide="git-branch" style="width: 36px; height: 36px"></i> Git
+        Commands
+      </h1>
+      <p>Referensi cheat sheet untuk Version Control Git sehari-hari.</p>
+    </header>
+    <main id="mainWrap">
+      <!-- Rendered via JS -->
+    </main>
+
+    <script>
+      let db;
+      const SQL_PATH =
+        "https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/sql-wasm.wasm";
+
+      async function initDB() {
+        const SQL = await initSqlJs({ locateFile: (file) => SQL_PATH });
+        db = new SQL.Database();
+        db.run(`
+    CREATE TABLE git_ref (
+      cat TEXT NOT NULL,
+      desc TEXT NOT NULL,
+      code TEXT NOT NULL
+    );
+    INSERT INTO git_ref VALUES 
+    ('Setup & Init', 'Menginisialisasi repositori Git baru di direktori saat ini.', 'git init'),
+    ('Setup & Init', 'Kloning / Mendownload repositori ke lokal.', 'git clone <url>'),
+    ('Setup & Init', 'Set konfigurasi nama uesr secara global.', 'git config --global user.name "Your Name"'),
+    
+    ('Stage & Snapshot', 'Melihat status files yg termodifikasi vs tracking saat ini.', 'git status'),
+    ('Stage & Snapshot', 'Menambahkan spesifik file ke staging area.', 'git add <file>'),
+    ('Stage & Snapshot', 'Menambahkan semua file / perubahan ke staging area.', 'git add .'),
+    ('Stage & Snapshot', 'Membuat commit menyertakan pesan perubahan.', 'git commit -m "commit message"'),
+    ('Stage & Snapshot', 'Melihat histori commit log.', 'git log --oneline'),
+    
+    ('Branch & Merge', 'Melihat daftar branch yang ada di lokal.', 'git branch'),
+    ('Branch & Merge', 'Membuat branch baru.', 'git branch <branch-name>'),
+    ('Branch & Merge', 'Berpindah pindah working direktori branch.', 'git checkout <branch-name>'),
+    ('Branch & Merge', 'Shorthand: Membuat branch baru sekaligus pindah.', 'git checkout -b <branch-name>'),
+    ('Branch & Merge', 'Menggabungkan branch target menjadi satu dengan branch saat ini.', 'git merge <branch-target>'),
+    
+    ('Remote Share', 'Melihat daftar URL repo remote.', 'git remote -v'),
+    ('Remote Share', 'Menghubungkan repo lokal dengan Github (remote).', 'git remote add origin <url>'),
+    ('Remote Share', 'Menyuntik (push) commit lokal ke server Github.', 'git push -u origin main'),
+    ('Remote Share', 'Mengambil update terbaru dari kawan tim di server dan di-merge otomatis.', 'git pull origin main'),
+    
+    ('Undo & Reset', 'Membatalkan perubahan code di staging file.', 'git restore --staged <file>'),
+    ('Undo & Reset', 'Menghapus commit terakhir yg belum di push (soft = simpan code lokal).', 'git reset --soft HEAD~1'),
+    ('Undo & Reset', 'WARNING: Menghapus total commit dan perubahannya (hard reset).', 'git reset --hard HEAD~1');
+  `);
+
+        renderData();
+      }
+
+      const iconsMap = {
+        "Setup & Init": "settings",
+        "Stage & Snapshot": "camera",
+        "Branch & Merge": "git-merge",
+        "Remote Share": "cloud",
+        "Undo & Reset": "rotate-ccw",
+      };
+
+      function renderData() {
+        const main = document.getElementById("mainWrap");
+
+        const cats = db
+          .exec("SELECT DISTINCT cat FROM git_ref")[0]
+          .values.map((v) => v[0]);
+
+        cats.forEach((c) => {
+          let html = `
+      <div class="cat-box">
+        <div class="cat-head">
+          <i data-lucide="${iconsMap[c] || "terminal"}" style="width:18px;height:18px;color:#57606A"></i>
+          ${c}
+        </div>
+    `;
+
+          const items = db.exec(
+            "SELECT desc, code FROM git_ref WHERE cat = ?",
+            [c],
+          )[0].values;
+          items.forEach((item) => {
+            html += `
+        <div class="c-item">
+          <div class="c-desc">${item[0]}</div>
+          <div class="c-code-box">
+            <div class="c-code">$ ${item[1]}</div>
+            <button class="c-copy" onclick="doCopy(this, '${item[1]}')" title="Copy Command">
+              <i data-lucide="copy" style="width:16px"></i>
+            </button>
+          </div>
+        </div>
+      `;
+          });
+
+          html += `</div>`;
+          main.innerHTML += html;
+        });
+
+        lucide.createIcons();
+      }
+
+      function doCopy(btn, code) {
+        navigator.clipboard.writeText(code);
+        const icon = btn.querySelector("i");
+        icon.setAttribute("data-lucide", "check");
+        icon.style.color = "#0969DA";
+        lucide.createIcons();
+        setTimeout(() => {
+          icon.setAttribute("data-lucide", "copy");
+          icon.style.color = "";
+          lucide.createIcons();
+        }, 1000);
+      }
+
+      window.onload = initDB;
+    </script>
+  </body>
+</html>
